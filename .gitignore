@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Kaggle credentials
+kaggle.json
+.kaggle/
+
+# Downloaded and prepared data
+brain-tumor-mri-dataset.zip
+dataset/
+brain_dataset/
+brain_split/
+
+# Generated model exports
+saved_model/
+tfjs_model/
+model.tflite
+*.keras
+*.h5
+
+# Common local artifacts
+.DS_Store
+Thumbs.db
