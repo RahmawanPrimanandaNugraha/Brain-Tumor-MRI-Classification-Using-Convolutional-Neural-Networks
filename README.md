@@ -4,6 +4,27 @@ This project develops a deep learning image-classification model to detect and c
 
 The notebook manually prepares the image folders and train/validation/test splits, evaluates the model with accuracy and a classification report, and plots training/validation accuracy and loss. It exports TensorFlow SavedModel, TensorFlow Lite, and TensorFlow.js artifacts for deployment readiness. This is a research/educational project, not a medical diagnostic device.
 
+## Results
+
+Test set of 1,440 images, from the run saved in the notebook:
+
+| Class | Precision | Recall | F1 |
+| --- | --- | --- | --- |
+| Glioma | 0.99 | 0.80 | 0.89 |
+| Meningioma | 0.81 | 0.94 | 0.87 |
+| No tumor | 0.92 | 0.97 | 0.95 |
+| Pituitary | 0.99 | 0.97 | 0.98 |
+
+**Test accuracy: 92.08%.** The main weakness is glioma recall: about 1 in 5 glioma
+images was assigned to another class.
+
+The test split is drawn from the combined Kaggle `Training` and `Testing` folders,
+so these numbers are not comparable with results on the original Kaggle test folder.
+
+![Training and validation accuracy](docs/images/accuracy.png)
+
+![Training and validation loss](docs/images/loss.png)
+
 ## Repository contents
 
 | Path | Description |
@@ -61,6 +82,7 @@ The CNN uses 224 × 224 RGB images and batches of 32. The notebook trains for 25
 
 The final notebook section is optional single-image inference. Its example loads `brain_split/test/glioma/Te-gl_101.jpg`; if that file is not present in your dataset copy, change `img_path` to an existing test image.
 
-## Project status and license
+## License
 
-No project license file or project-level license declaration is included in this repository. Do not assume the project itself is licensed for redistribution. The Kaggle dataset's reported CC BY 4.0 license applies to that dataset, not automatically to this code.
+The code is released under the MIT License, see [LICENSE](LICENSE). The Kaggle
+dataset has its own license (reported as CC BY 4.0) and is not included here.
